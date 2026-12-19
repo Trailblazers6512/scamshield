@@ -21,7 +21,7 @@ code("""
 """)
 
 code("""
-HF_USER = "YOUR_HF_USERNAME"          # <-- change this
+HF_USER = "Shantanu64"
 MODEL_REPO = f"{HF_USER}/scamshield-distilroberta"
 DATA_REPO  = f"{HF_USER}/scamshield-sms-refined"
 BASE_MODEL = "distilroberta-base"

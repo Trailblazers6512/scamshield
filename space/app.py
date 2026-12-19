@@ -2,7 +2,7 @@ import os, re
 import gradio as gr
 from transformers import pipeline
 
-MODEL = os.getenv("MODEL_REPO", "YOUR_HF_USERNAME/scamshield-distilroberta")
+MODEL = os.getenv("MODEL_REPO", "Shantanu64/scamshield-distilroberta")
 clf = pipeline("text-classification", model=MODEL)
 
 SIGNALS = [

@@ -4,10 +4,10 @@ SMS scams cost people real money every day. ScamShield is a small, fast transfor
 
 | | Link |
 |---|---|
-| 🤗 Model | https://huggingface.co/YOUR_HF_USERNAME/scamshield-distilroberta |
-| 🤗 Dataset | https://huggingface.co/datasets/YOUR_HF_USERNAME/scamshield-sms-refined |
-| 🎮 Demo | https://huggingface.co/spaces/YOUR_HF_USERNAME/scamshield |
-| 📓 Kaggle notebook | https://www.kaggle.com/code/YOUR_KAGGLE/scamshield |
+| 🤗 Model | https://huggingface.co/Shantanu64/scamshield-distilroberta |
+| 🤗 Dataset | https://huggingface.co/datasets/Shantanu64/scamshield-sms-refined |
+| 🎮 Demo | https://huggingface.co/spaces/Shantanu64/scamshield |
+| 📓 Kaggle notebook | https://www.kaggle.com/code/shantanukadukar06/scamshield |
 
 ## What we built
 1. **Dataset refinement:** UCI SMS Spam Collection, whitespace-normalised, **exact duplicates removed** (they leak between train and test and inflate scores), stratified 80/10/10 split, and engineered signals (`has_url`, `has_phone`, `has_money`, `length`).
