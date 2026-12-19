@@ -1,4 +1,4 @@
-"""Generates scamshield-kaggle.ipynb. Run: python build_notebook.py"""
+﻿"""Generates scamshield-kaggle.ipynb. Run: python build_notebook.py"""
 import json
 
 cells = []
@@ -6,13 +6,13 @@ def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s.st
 def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip()})
 
 md("""
-# 🛡️ ScamShield: fine-tuned SMS scam and spam detector
+# ðŸ›¡ï¸ ScamShield: fine-tuned SMS scam and spam detector
 
-**Pipeline:** refine a public SMS dataset → fine-tune `distilroberta-base` → evaluate → release the dataset and model on Hugging Face.
+**Pipeline:** refine a public SMS dataset â†’ fine-tune `distilroberta-base` â†’ evaluate â†’ release the dataset and model on Hugging Face.
 
 Setup on Kaggle:
-1. **Settings → Accelerator → GPU T4 x2** (or P100), and **Internet → On**.
-2. **Add-ons → Secrets**: add `HF_TOKEN` (a Hugging Face *write* token) and attach it to this notebook.
+1. **Settings â†’ Accelerator â†’ GPU T4 x2** (or P100), and **Internet â†’ On**.
+2. **Add-ons â†’ Secrets**: add `HF_TOKEN` (a Hugging Face *write* token) and attach it to this notebook.
 3. Set `HF_USER` below to your Hugging Face username, then **Run All** (~10 min).
 """)
 
@@ -21,7 +21,7 @@ code("""
 """)
 
 code("""
-HF_USER = "YOUR_HF_USERNAME"          # <-- change this
+HF_USER = "Shantanu64"
 MODEL_REPO = f"{HF_USER}/scamshield-distilroberta"
 DATA_REPO  = f"{HF_USER}/scamshield-sms-refined"
 BASE_MODEL = "distilroberta-base"
@@ -54,7 +54,7 @@ print(f"removed {before-len(df)} duplicate/empty rows -> {len(df)}")
 # Extra signal features, kept as metadata columns for analysis
 df["has_url"]   = df.text.str.contains(r"(http|www\\.|\\.com|\\.co\\.uk)", case=False).astype(int)
 df["has_phone"] = df.text.str.contains(r"\\d{5,}").astype(int)
-df["has_money"] = df.text.str.contains(r"(£|\\$|₹|€|cash|prize|won|win)", case=False).astype(int)
+df["has_money"] = df.text.str.contains(r"(Â£|\\$|â‚¹|â‚¬|cash|prize|won|win)", case=False).astype(int)
 df["length"]    = df.text.str.len()
 
 from sklearn.model_selection import train_test_split
@@ -129,7 +129,7 @@ code("""
 from transformers import pipeline
 clf = pipeline("text-classification", model=trainer.model, tokenizer=tok,
                device=0 if torch.cuda.is_available() else -1)
-for s in ["URGENT! You have won a £1000 prize. Call 09061701461 now to claim.",
+for s in ["URGENT! You have won a Â£1000 prize. Call 09061701461 now to claim.",
           "Hey, are we still meeting for lunch at 1?",
           "Your bank account is suspended. Verify at http://secure-bank-login.co now",
           "Mom said dinner is at 8, don't be late"]:
@@ -147,7 +147,7 @@ pipeline_tag: text-classification
 tags: [spam-detection, scam-detection, sms, fraud, distilroberta]
 metrics: [accuracy, f1]
 ---
-# 🛡️ ScamShield: DistilRoBERTa SMS scam/spam detector
+# ðŸ›¡ï¸ ScamShield: DistilRoBERTa SMS scam/spam detector
 
 Fine-tuned `{BASE_MODEL}` that flags scam/spam SMS messages (`spam`) vs normal messages (`ham`).
 
